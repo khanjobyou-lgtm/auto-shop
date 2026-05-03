@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auto Shop System</title>
+    <style>
+        :root { --primary: #4CAF50; --secondary: #2196F3; --dark: #333; --light: #f4f4f4; }
+        body { font-family: 'Siemreap', sans-serif; margin: 0; padding: 0; background-color: var(--light); padding-bottom: 80px; }
+        header { background: white; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eee; }
+        .logo-area { display: flex; align-items: center; gap: 10px; }
+        .logo-area h2 { margin: 0; font-size: 18px; }
+        .user-meta { text-align: right; font-size: 13px; }
+        .container { width: 90%; max-width: 500px; margin: 15px auto; }
+        .card { background: white; padding: 15px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); margin-bottom: 15px; }
+        .card h3 { text-align: center; margin-top: 0; font-size: 16px; display: flex; justify-content: center; align-items: center; gap: 8px; }
+        .product-item { display: flex; justify-content: space-between; align-items: center; padding: 15px 0; border-bottom: 1px solid #eee; }
+        .quantity-control { display: flex; align-items: center; gap: 12px; }
+        .btn-qty { width: 32px; height: 32px; border: 1px solid #ddd; background: white; border-radius: 5px; cursor: pointer; font-size: 16px; font-weight: bold; }
+        #qty { font-size: 16px; font-weight: bold; min-width: 20px; text-align: center; }
+        .btn { width: 100%; padding: 12px; border: none; border-radius: 8px; font-size: 15px; cursor: pointer; margin-top: 10px; color: white; }
+        .btn-success { background-color: #4CAF50; }
+        .btn-blue { background-color: #2196F3; }
+        .network-list { max-height: 150px; overflow-y: auto; }
+        .user-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #f5f5f5; font-size: 14px; }
+        .status-online { color: #4CAF50; font-weight: bold; }
+        .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: white; display: flex; justify-content: space-around; padding: 8px 0; border-top: 1px solid #ddd; box-shadow: 0 -2px 10px rgba(0,0,0,0.05); }
+        .nav-item { border: none; background: none; cursor: pointer; display: flex; flex-direction: column; align-items: center; font-size: 11px; color: #666; width: 25%; }
+        .nav-item .icon { font-size: 18px; margin-bottom: 3px; }
+        .nav-item.active { color: #2196F3; font-weight: bold; }
+        .page-content { display: none; }
+        .page-content.active { display: block; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo-area"><span>🛒</span><div><h2>Auto Shop System</h2></div></div>
+        <div class="user-meta">ស្វាគមន៍: <strong>Ppshop</strong><br>លុយ: <strong>0.00 $</strong></div>
+    </header>
+    <div class="container">
+        <div id="page1" class="page-content active">
+            <div class="card">
+                <h3>🛍️ បញ្ជាទិញទំនិញ</h3>
+                <div class="product-item">
+                    <div><strong>ទំនិញគំរូ A</strong><br><small style="color:#888;">តម្លៃ: 4000 ៛</small></div>
+                    <div class="quantity-control">
+                        <button class="btn-qty" onclick="changeQty(-1)">-</button>
+                        <span id="qty">1</span>
+                        <button class="btn-qty" onclick="changeQty(1)">+</button>
+                    </div>
+                </div>
+                <button class="btn btn-success" id="btn-buy" onclick="alert('ទិញជោគជ័យ!')">ទិញឥឡូវ (សរុប: 4000 ៛)</button>
+            </div>
+            <div class="card">
+                <h3>💰 ហិរញ្ញវត្ថុ</h3>
+                <p style="text-align:center; font-size:14px; color:#666;">ដាក់ប្រាក់ (តភ្ជាប់ Telegram USdt / Ton)</p>
+                <button class="btn btn-success">📥 ដាក់ប្រាក់</button>
+                <button class="btn btn-blue" onclick="askWithdrawPin()">📤 ដកប្រាក់</button>
+            </div>
+            <div class="card">
+                <h3>🌐 អ្នកប្រើប្រាស់ក្នុងបណ្តាញ</h3>
+                <div class="network-list">
+                    <div class="user-row"><span>🧑‍💻 គណនី: User_01</span><span class="status-online">● កំពុងទិញទំនិញ</span></div>
+                    <div class="user-row"><span>🧑‍💻 គណនី: User_02</span><span class="status-online">● កំពុងទិញទំនិញ</span></div>
+                    <div class="user-row"><span>🧑‍💻 គណនី: Ppshop</span><span style="color:#2196F3;">● កំពុងមើល</span></div>
+                </div>
+            </div>
+        </div>
+        <div id="page2" class="page-content"><div class="card"><h3>👥 ព័ត៌មានបណ្តាញ</h3></div></div>
+        <div id="page3" class="page-content"><div class="card"><h3>📜 ប្រវត្តិនៃការទិញ</h3></div></div>
+        <div id="page4" class="page-content"><div class="card"><h3>👤 ព័ត៌មានផ្ទាល់ខ្លួន</h3></div></div>
+    </div>
+    <div class="bottom-nav">
+        <button class="nav-item active" onclick="switchPage(1, this)"><span class="icon">🏠</span><span>ព័ត៌មានដើម</span></button>
+        <button class="nav-item" onclick="switchPage(2, this)"><span class="icon">🌐</span><span>បណ្តាញ</span></button>
+        <button class="nav-item" onclick="switchPage(3, this)"><span class="icon">📝</span><span>ប្រវត្តិទិញ</span></button>
+        <button class="nav-item" onclick="switchPage(4, this)"><span class="icon">👤</span><span>គណនីខ្ញុំ</span></button>
+    </div>
+    <script>
+        const unitPrice = 4000;
+        let currentQty = 1;
+        function changeQty(amount) {
+            currentQty += amount;
+            if (currentQty < 1) currentQty = 1;
+            document.getElementById('qty').innerText = currentQty;
+            let totalPrice = currentQty * unitPrice;
+            document.getElementById('btn-buy').innerText = "ទិញឥឡូវ (សរុប: " + totalPrice + " ៛)";
+        }
+        function switchPage(pageNumber, element) {
+            document.querySelectorAll('.page-content').forEach(page => page.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+            document.getElementById('page' + pageNumber).classList.add('active');
+            element.classList.add('active');
+        }
+        function askWithdrawPin() {
+            let pin = prompt("សូមបញ្ចូលលេខសម្ងាត់ដកប្រាក់៖");
+            if (pin === "123567") { alert("ត្រឹមត្រូវ!"); } else { alert("ខុសហើយ!"); }
+        }
+    </script>
+</body>
+</html>
